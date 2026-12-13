@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "diagram": "deployment",
+  "title": "RegistryLab-Mongo — implantação local",
+  "environment": "Desenvolvimento local",
+  "summary": "API ASP.NET Core recebe chamadas locais e persiste cadastros em uma instância MongoDB local.",
+  "nodes": [
+    { "id": "computer", "name": "Computador local", "technology": ".NET 10 SDK" },
+    { "id": "mongo-process", "parent": "computer", "name": "Processo do banco", "technology": "MongoDB Server" }
+  ],
+  "people": [
+    { "id": "developer", "name": "Pessoa desenvolvedora", "responsibility": "Opera a API por Swagger ou cliente HTTP.", "role": "user" }
+  ],
+  "instances": [
+    { "id": "api", "parent": "computer", "kind": "container", "role": "web", "name": "RegistryLab-Mongo API", "responsibility": "Expõe o CRUD e aplica validação e hash de senha.", "technology": "ASP.NET Core 10, MongoDB.Driver" },
+    { "id": "collection", "parent": "mongo-process", "kind": "container", "role": "database", "name": "Coleção usuarios", "responsibility": "No banco registrylab_mongo, persiste os documentos de usuário e aplica índices únicos.", "technology": "MongoDB" }
+  ],
+  "relationships": [
+    { "from": "developer", "to": "api", "label": "HTTP local", "technology": "Swagger ou cliente HTTP" },
+    { "from": "api", "to": "collection", "label": "Consulta e gravação", "technology": "MongoDB.Driver" }
+  ]
+}
